@@ -1,0 +1,38 @@
+{
+    "filename_cleaning": {
+        "normalize_fullwidth_chars": true,
+        "replace_multiple_underscores": true
+    },
+    "invalid_patterns": {
+        "forbidden_sequences": [
+            "____",
+            "----",
+            "//",
+            "\\\\"
+        ],
+        "forbidden_chars": "[\\x00-\\x1f\\x7f]"
+    },
+    "artist_extraction": {
+        "priority_order": [
+            "artist_dash_title",
+            "title_parenthesis_artist",
+            "fullwidth_pipe_separator",
+            "title_only"
+        ],
+        "unknown_artist_directory": "Unknown_Artist",
+        "min_title_length": 3
+    },
+    "output_directories": {
+        "metadata_dir": "__coroutine_metadata",
+        "log_dir": "__process_logged_data",
+        "organized_by_first_char": false,
+        "custom_base_name": "processed_mp3_library",
+        "use_timestamp_suffix": false
+    },
+    "duplicate_handling": {
+        "check_hash": true,
+        "skip_identical_files": true,
+        "rename_pattern": "_duplicate_{count}"
+    }
+}
+

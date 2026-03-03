@@ -3,12 +3,24 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# local
+youtube_audio_downloads
+.sort_filter_dir_index.json
+download_logs
+TRASHED
+failed_downloads
+temp_downloads
+P.O.C
+mp3_collection
+.DS_Store
+.idea/
+
 # C extensions
 *.so
 
 # Distribution / packaging
 .Python
-build/
+# build/
 develop-eggs/
 dist/
 downloads/
