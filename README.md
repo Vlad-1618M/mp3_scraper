@@ -1,10 +1,47 @@
-# MP3 Scraper – YouTube Audio Downloader & MP3 Organizer
+## Why Did I do this ?
 
-Download YouTube audio as MP3, organize your library, and manage filenames. Supports both **shell scripts** (lightweight, interactive) and **Python** (high-performance, automated).
+IMO - YouTube’s recommendation algorithms designed to optimize for engagement like the endless scroll—rather than your actual interests. <br>
+Personally, I’ve stopped 'watching' YouTube entirely years ago. <br>
+I care about the logic and intent behind the content, so I listen to lectures, music, and podcasts instead of being glued to the screen like a TV series. <br> Because I treat it as an audio resource rather than a visual distraction, I’ve run into several annoying issues and got tired of it:
+
+```
+Digital Footprint Growth: - Every view, pause, and skip trains YouTube's algorithm:
+Algorithmic Manipulation: - Recommendations driven by engagement metrics, not genuine interest:
+Content Volatility:       - Videos disappear, channels get deleted, content becomes unavailable:
+Privacy Concerns:         - Persistent tracking of listening habits:
+Forced Interface:         - Must use YouTube's interface even when only audio is needed:
+
+And a ton of other issues I could list here, like broken playback when the screen is off, 
+                                             forced video data usage when I only need audio
+                                             intrusive ads that interrupt the flow of a lecture e.t.c...
+```
+## The Solution is:
+* Download audio content:<br>
+Organize it intelligently offline:<br>
+Regain control over your media consumption:<br>
+Reduce recommendations, keep it clean:<br>
+Maintain History - nothing gets lost:<br>
+
+This gets the following done:
+```
+No algorithmic influence: - No recommendations, no tracking, no manipulation:
+Permanent archive:        - Content stays available regardless of YouTube's decisions:
+Privacy:                  - Listen offline without revealing behavior patterns:
+Efficient storage:        - Audio-only files are 10x smaller than video:
+Smart organization:       - Automated classification by artist/speaker:
+Flexible access:          - Use any audio player, sync to devices, no internet required - helps if you travel alot ;0)
+```
+
+---
+# YouTube Audio MP3 Scraper & Downloader.
+
+Download YouTube audio to MP3:<br>
+Organize your library + manage filenames: <br> 
+Supports both **shell scripts** as OS native tool and **Python** (better performance, automated)
 
 ---
 
-## Quick Start
+## Quick Start:
 
 Run from **project root** (no `cd` required):
 

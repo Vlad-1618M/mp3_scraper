@@ -1,47 +1,52 @@
-# main_tests – Test Suite
+# Tests:
 
-Test suite for mp3-scraper. Run from **project root**.
-
----
-
-## Structure
+## Structure:
 
 ```
 main_tests/
-├── readme_tests.md    # This file
-├── run_tests.sh       # Interactive runner (pytest / shell / both)
-├── output_test_results/                # Pytest metadata (gitignored): cache, .coverage, htmlcov, report.html, .benchmarks
-├── pytest/             # Python unit tests (pytest)
-│   ├── conftest.py     # Path setup, mp3_test_dirs fixture
-│   ├── mp3_dirs.config # Dirs with .mp3 to test (one per line)
-│   ├── test_config.py  # Pipeline Config tests
-│   ├── test_classifier.py  # MP3Classifier filename tests
-│   ├── test_network.py  # Connectivity, speed, redirects, proxy
-│   ├── test_mp3_dirs.py  # Existing .mp3 dirs (youtube_audio_downloads, etc.)
-│   ├── test_pipeline_mocked.py  # Pipeline stages with mocked yt-dlp/ffmpeg (no real downloads)
-│   └── mp3_dirs.config  # Dirs to test (one per line)
-└── shell/              # Shell script tests
-    ├── run_shell_tests.sh  # Script existence, deps, usage, curl URLs
-    └── curl_urls.config    # YouTube URLs to curl-test (one per line, editable)
+├── readme_tests.md                 # This file
+├── run_tests.sh                    # Interactive runner (pytest / shell / both)
+├── output_test_results/            # Pytest metadata (gitignored): cache, .coverage, htmlcov, report.html, .benchmarks
+├── pytest/                         # Python unit tests (pytest)
+│   ├── conftest.py                 # Path setup, mp3_test_dirs fixture
+│   ├── mp3_dirs.config             # Dirs with .mp3 to test (one per line)
+│   ├── test_config.py              # Pipeline Config tests
+│   ├── test_classifier.py          # MP3Classifier filename tests
+│   ├── test_network.py             # Connectivity, speed, redirects, proxy
+│   ├── test_mp3_dirs.py            # Existing .mp3 dirs (youtube_audio_downloads, etc.)
+│   ├── test_pipeline_mocked.py     # Pipeline stages with mocked yt-dlp/ffmpeg (no real downloads)
+│   └── mp3_dirs.config             # Dirs to test (one per line)
+└── shell/                          # Shell script tests
+    ├── run_shell_tests.sh          # Script existence, deps, usage, curl URLs
+    └── curl_urls.config            # YouTube URLs to curl-test (one per line, editable)
 
-pytest.ini              # Pytest config, cache_dir → main_tests/output_test_results/
-pyproject.toml          # [tool.coverage.run] data_file → main_tests/output_test_results/
+pytest.ini              # Pytest config, cache_dir --> main_tests/output_test_results/
+pyproject.toml          # [tool.coverage.run] data_file --> main_tests/output_test_results/
 ```
 
 ---
 
-## Run Tests
+## Run Tests:
 
 ### Interactive (recommended)
 
 ```bash
-./main_tests/run_tests.sh
+❯ ./main_tests/run_tests.sh
+
+=== Test Runner ===
+  [1] Pytest only
+  [2] Shell tests only
+  [3] Both (pytest + shell)
+  [0] Cancel
+
+Choice [0-3]:
+
 ```
 
 Menu:
-- **[1]** Pytest only → [s] simple, [c] coverage, [n] skip network (offline)
+- **[1]** Pytest only --> [s] simple, [c] coverage, [n] skip network (offline)
 - **[2]** Shell tests only
-- **[3]** Both → pytest mode, then shell
+- **[3]** Both --> pytest mode, then shell
 
 **Reports in main_tests/output_test_results/:** `report.html` (test results), `htmlcov/` (coverage, choice [c] only)
 
@@ -101,7 +106,7 @@ docker run --rm mp3-scraper-test:latest bash -c "pytest --cov=pysrc --cov-report
 | **Coverage** (code coverage) | `main_tests/output_test_results/htmlcov/index.html` | Choice [c] only |
 | **Terminal** | `--cov-report=term-missing` | Choice [c] only |
 
-**Config:** `pyproject.toml` `[tool.coverage.run]` data_file → `main_tests/output_test_results/.coverage`
+**Config:** `pyproject.toml` `[tool.coverage.run]` data_file --> `main_tests/output_test_results/.coverage`
 
 ---
 
@@ -131,14 +136,16 @@ Skip when offline: `pytest -m "not network"` or run_tests.sh choice **[n]**
 
 ### Pipeline Mocked Tests (test_pipeline_mocked.py)
 
-No real yt-dlp, ffmpeg, or mutagen calls. Uses `unittest.mock.patch` to mock external deps:
+No real yt-dlp, ffmpeg, or mutagen calls. <br>
+Uses `unittest.mock.patch` to mock external deps:
 
 - **OutputHelper** — info/error/success output
 - **MetadataFetcher** — `_fetch_metadata` with mocked `yt_dlp.YoutubeDL.extract_info`
 - **AudioConverter** — `_sanitize_filename`, `_calculate_timeout` (pure logic)
 - **DownloadPipeline** — init and counters
 
-Runs fully offline; no network required.
+Runs fully offline: <br>
+no network required.
 
 ### Curl URL Tests (run_shell_tests.sh)
 
@@ -148,7 +155,7 @@ Curls each YouTube URL from **main_tests/shell/curl_urls.config** (one per line)
 - Total count of URLs tested
 - List of which URLs were tested
 
-Default: `https://www.youtube.com/@Vlad-1618.M/playlists`. Requires network.
+Default: `https://www.youtube.com/@Vlad-1618.M/playlists`. Requires network:
 
 ---
 

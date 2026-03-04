@@ -4,7 +4,7 @@ The `pysrc/optimized/` directory contains the core Python application for downlo
 
 ## Features
 
-- **High-Performance Pipeline**: A 4-stage asynchronous pipeline that processes downloads in parallel for maximum throughput.
+- **Better Performance Pipeline**: A 4-stage asynchronous pipeline that processes downloads in parallel for maximum throughput.
 - **`asyncio` Based**: Built from the ground up with Python's `asyncio` for non-blocking I/O.
 - **Rich Progress Bar**: Uses the `rich` library to display a detailed, real-time progress bar.
 - **Robust Error Handling**: Includes retries for network errors and graceful handling of failed downloads.
