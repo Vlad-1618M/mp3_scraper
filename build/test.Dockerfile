@@ -1,6 +1,6 @@
-# ______ YouTube Audio Downloader + .mp3 organizer: ______ 
+# ______ YouTube Audio Downloader + .mp3 organizer: ______
 # OS Arch - Alpine Linux:
-# Single image with data baked in - for testing
+# ___ Test image: pytest + shell tests. Alternative to main Dockerfile.
 
 FROM python:3.11-alpine
 
@@ -22,20 +22,30 @@ RUN apk add --no-cache \
     vim \
     tzdata
 
-# ___ copy everything to an image:
+# ___ copy project:
 COPY . /test/
 
-# ___ Install yt-dlp
-# RUN pip install --no-cache-dir yt-dlp
-RUN pip install --no-cache-dir -r build/requirements.txt
+# ___ Install deps + pytest + coverage + pytest-html:
+RUN pip install --no-cache-dir -r build/requirements.txt && \
+    pip install --no-cache-dir pytest pytest-cov pytest-html
 
-# ___ Set bash as default shell
+# ___ Make shell test runner executable:
+RUN chmod +x main_tests/shell/run_shell_tests.sh
+
+# ___ Set bash as default shell:
 SHELL ["/bin/bash", "-c"]
 
-# ___ Default command: bash shell
-CMD ["/bin/bash"]
+# ___ Default: run all tests with coverage + pytest-html. Override for interactive shell:
+CMD ["bash", "-c", "mkdir -p main_tests/output_test_results && pytest --cov=pysrc --cov-report=term-missing --cov-report=html:main_tests/output_test_results/htmlcov --html=main_tests/output_test_results/report.html --self-contained-html && main_tests/shell/run_shell_tests.sh"]
 
-# ___ Labels
+# ___ Labels:
 LABEL maintainer="YouTube MP3 Project"
-LABEL description="Container for downloading YouTube audio and organizing MP3 files - Alpine Linux"
-LABEL version="1.1-alpine-standalone"
+LABEL description="Test container: pytest + shell tests - Alpine Linux"
+LABEL version="1.2-alpine-test"
+
+# ___ Usage:
+# Build:   docker build -t mp3-scraper-test:latest -f build/test.Dockerfile .
+# Run:     docker run --rm mp3-scraper-test:latest
+# Pytest:  docker run --rm mp3-scraper-test:latest pytest main_tests/pytest/ -v
+# Shell:   docker run --rm mp3-scraper-test:latest bash main_tests/shell/run_shell_tests.sh
+# Shell:   docker run -it --rm mp3-scraper-test:latest /bin/bash

@@ -1,10 +1,11 @@
-# MP3 Filename Cleanup Tool
+# MP3 Filename Cleanup Tool:
 
 Python-based tool for cleaning up messy MP3 filenames using configurable rules.
 
 ## Features
 
 - Remove unwanted patterns (Official Video, Instrumental, etc.)
+- ID3 tag support (artist/title from tags, falls back to filename parsing)
 - Handle duplicate detection with multiple strategies
 - Preview changes before applying (dry-run mode)
 - Configurable via YAML file
@@ -13,25 +14,30 @@ Python-based tool for cleaning up messy MP3 filenames using configurable rules.
 
 ## Requirements
 
+Run from **project root**:
+
 ```bash
-pip install pyyaml --break-system-packages
+pip install pyyaml mutagen --break-system-packages
 ```
+
+- `pyyaml` — required for config
+- `mutagen` — optional, for ID3 tag support (falls back to filename parsing if missing)
 
 ## Usage
 
 ### Basic Usage
 
 ```bash
-python3 mp3_cleanup.py
+python3 pysrc/cleaning/mp3_cleanup.py
 ```
 
 The script will prompt you for:
-1. Config file path (default: `cleanup_config.yml`)
+1. Config file path (default: `cleanup_config.yml` — resolved relative to `pysrc/cleaning/`)
 2. Directory to process
 
 ### Config File
 
-Edit `cleanup_config.yml` to customize:
+Edit `pysrc/cleaning/cleanup_config.yml` to customize:
 
 **removal_patterns**: Patterns to remove from filenames
 ```yaml
@@ -72,6 +78,8 @@ Nine_Inch_Nails_-_All_The_Love_In_The_World__Vinyl_01_Nine Inch Nails - All The 
 
 ## Workflow
 
+All commands run from the project root.
+
 1. **Preview Mode**: Shows what changes would be made
 2. **Confirmation**: Asks before making any changes
 3. **Rename**: Executes the file renames
@@ -91,7 +99,7 @@ Both are caught before any renames happen.
 
 ## Adding New Patterns
 
-If you encounter edge cases, simply add them to `cleanup_config.yml`:
+If you encounter edge cases, simply add them to `pysrc/cleaning/cleanup_config.yml`:
 
 ```yaml
 removal_patterns:
@@ -110,7 +118,5 @@ Then re-run the script. No code changes needed.
 
 ## Testing
 
-Test with sample filenames:
-```bash
-python3 test_cleanup.py
-```
+Run in preview mode first—the script always shows changes before asking for confirmation:<br>
+Test with a small directory to verify behavior:

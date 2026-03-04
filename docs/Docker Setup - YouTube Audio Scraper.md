@@ -1,23 +1,23 @@
-# YouTube Audio Scraper – Docker Setup
+# YouTube Audio Scraper – Docker Setup:
 
-Run the MP3 Scraper in an isolated, reproducible container with all dependencies included.
+Run the MP3 Scraper in an isolated, reproducible container - all dependencies included:
 
-## Features
+## Features:
 
-- **Single Alpine image**: Small footprint, Python 3.11 + ffmpeg + yt-dlp
+- **Single Alpine image**: Small footprint, `Python 3.11` + `ffmpeg` + `yt-dlp`
 - **All dependencies included**: No host Python or ffmpeg required
 - **Live development**: Volume mounts sync code changes from host
 - **Persistent data**: Downloads and logs stored on host via volume mounts
 - **Layer caching**: Dockerfile structured for fast rebuilds
 
-## Prerequisites
+## Prerequisites:
 
 - [Docker](https://docs.docker.com/get-docker/)
 - [Docker Compose](https://docs.docker.com/compose/install/)
 
 ---
 
-## File Structure
+## File Structure Ref:
 
 ```
 project_root/
@@ -32,46 +32,39 @@ project_root/
 
 ---
 
-## Quick Start
+## Quick Start - How To:
 
-1. **From project root, go to `build/`:**
+From **project root** (no `cd` required):
 
-   ```bash
-   cd /path/to/mp3_scraper/build
-   ```
+```bash
+docker-compose -f build/docker-compose.yml build
+docker-compose -f build/docker-compose.yml up -d
+docker exec -it youtube_mp3_workspace bash
+```
 
-2. **Build the image:**
+Inside the container, run a download:
 
-   ```bash
-   docker-compose build
-   ```
+```bash
+# Pipeline (fastest)
+python3 pysrc/optimized/get_mp3_main.py "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 
-3. **Start the container:**
+# Async with channel support
+python3 pysrc/pulling/get_youtube_audio.py "https://youtube.com/@ChannelName"
 
-   ```bash
-   docker-compose up -d
-   ```
-
-4. **Enter the container:**
-
-   ```bash
-   docker exec -it youtube_mp3_workspace bash
-   ```
-
-5. **Run a download (inside container):**
-
-   ```bash
-   # Pipeline (fastest)
-   python3 pysrc/optimized/get_mp3_main.py "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-
-   # Async with channel support
-   python3 pysrc/pulling/get_youtube_audio.py "https://youtube.com/@ChannelName"
-
-   # Shell script
-   ./shell_scripts/get_youtube_audio.sh "https://youtube.com/playlist?list=PLAYLIST_ID"
-   ```
+# Shell script
+./shell_scripts/get_youtube_audio.sh "https://youtube.com/playlist?list=PLAYLIST_ID"
+```
 
 Downloads appear in `youtube_audio_downloads/` on your **host machine**.
+
+**Optional** – from `build/` directory:
+
+```bash
+cd build
+docker-compose build
+docker-compose up -d
+docker exec -it youtube_mp3_workspace bash
+```
 
 ---
 
@@ -122,45 +115,42 @@ All output is written to the host via these mounts.
 
 ---
 
-## Common Docker Commands
+## Docker Commands Examples:
 
-All commands should be run from the `build/` directory.
+From **project root** (use `-f build/docker-compose.yml`):
 
-- **Build the image**:
-  ```bash
-  docker-compose build
-  ```
+```bash
+# Build
+docker-compose -f build/docker-compose.yml build
 
-- **Build without cache (for a clean build)**:
-  ```bash
-  docker-compose build --no-cache
-  ```
+# Build without cache (clean build)
+docker-compose -f build/docker-compose.yml build --no-cache
 
-- **Start the container**:
-  ```bash
-  docker-compose up -d
-  ```
+# Start
+docker-compose -f build/docker-compose.yml up -d
 
-- **Stop the container**:
-  ```bash
-  docker-compose down
-  ```
+# Stop
+docker-compose -f build/docker-compose.yml down
 
-- **View container logs**:
-  ```bash
-  docker logs youtube_mp3_workspace
-  ```
+# View logs
+docker logs youtube_mp3_workspace
 
-- **Enter the container**:
-  ```bash
-  docker exec -it youtube_mp3_workspace bash
-  ```
+# Enter container
+docker exec -it youtube_mp3_workspace bash
 
-- **Remove everything (container, image, and volumes)**:
-  ```bash
-  docker-compose down -v
-  docker rmi youtube-mp3-scraper:latest
-  ```
+# Remove everything (container, image, volumes)
+docker-compose -f build/docker-compose.yml down -v
+docker rmi youtube-mp3-scraper:latest
+```
+
+**Optional** – from `build/` directory (omit `-f` flag):
+
+```bash
+cd build
+docker-compose build
+docker-compose up -d
+docker-compose down
+```
 
 ---
 
@@ -181,17 +171,17 @@ For age-restricted or private content, mount your browser cookies into the conta
      - ~/.config/yt-dlp:/root/.config/yt-dlp
    ```
 
-3. **Restart**:
+3. **Restart** (from project root):
    ```bash
-   docker-compose down
-   docker-compose up -d
+   docker-compose -f build/docker-compose.yml down
+   docker-compose -f build/docker-compose.yml up -d
    ```
 
 The Python tools and yt-dlp will use the cookies file automatically.
 
 ---
 
-## Running One-Off Commands
+## Running One-Off Command Example:
 
 To run a single command without attaching:
 
@@ -201,6 +191,19 @@ docker exec youtube_mp3_workspace python3 pysrc/optimized/get_mp3_main.py "https
 
 ---
 
-## Network Access
+## Network Access:
 
-The container needs network access to download from YouTube. Default Docker networking allows this. If you use a proxy, set `HTTP_PROXY` / `HTTPS_PROXY` in the `environment` section of `docker-compose.yml`.
+The container needs network access to download from YouTube:<br> Default Docker networking allows this. If you use a proxy, set `HTTP_PROXY` / `HTTPS_PROXY` in the `environment` section of `docker-compose.yml`
+
+---
+
+## Test Image (build/test.Dockerfile):
+
+For running pytest + shell tests in a container:
+
+```bash
+docker build -t mp3-scraper-test:latest -f build/test.Dockerfile .
+docker run --rm mp3-scraper-test:latest
+```
+
+See [main_tests/readme_tests.md](../main_tests/readme_tests.md) for details.

@@ -63,6 +63,11 @@ coverage.xml
 .pytest_cache/
 cover/
 
+# ___ Pytest metadata (all in one place):
+main_tests/output_test_results/
+last_report.html
+.benchmarks/
+
 # Translations
 *.mo
 *.pot

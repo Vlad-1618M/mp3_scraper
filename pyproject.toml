@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "pytest-cov", "pytest-html", "ruff"]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -27,3 +27,19 @@ include = ["pysrc*"]
 
 [project.scripts]
 mp3-scraper = "pysrc.optimized.get_mp3_main:main"
+
+[tool.coverage.run]
+source = ["pysrc"]
+omit = ["*/test_*", "*/__pycache__/*"]
+data_file = "main_tests/output_test_results/.coverage"
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+]
+
+[tool.mp3_scraper.test]
+# ___ Dirs with .mp3 files to test (relative to project root). Override with env MP3_TEST_DIRS (comma-separated).
+mp3_dirs = ["youtube_audio_downloads"]

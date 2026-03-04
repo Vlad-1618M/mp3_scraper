@@ -1,4 +1,4 @@
-# YouTube Audio Archiver & MP3 Classifier
+# YouTube Audio Archiver + MP3 Classifier:
 
 **A complete pipeline for reducing YouTube's digital footprint while building a personalized, offline audio library with intelligent organization.**
 
@@ -18,43 +18,46 @@
 
 ---
 
-## Why This Project Exists
+## Why Did I do this ?
 
-### The Problem
+### Problem:
 
-**YouTube's recommendation algorithm optimizes for engagement, not for your interests.**
+**YouTube's recommendation algorithm optimizes for engagement ( e.g endelss scroll), not for your actual interests.**<br>
+As someone who primarily **listens to YouTube content** (lectures, music, podcasts) rather than watches, I faced several issues and got tired of it:
 
-As someone who primarily **listens to YouTube content** (lectures, music, podcasts) rather than watches, I faced several issues:
+1. **Digital Footprint Growth**: Every view, pause, and skip trains YouTube's algorithm:
+2. **Algorithmic Manipulation**: Recommendations driven by engagement metrics, not genuine interest:
+3. **Content Volatility**: Videos disappear, channels get deleted, content becomes unavailable:
+4. **Privacy Concerns**: Persistent tracking of listening habits:
+5. **Forced Interface**: Must use YouTube's interface even when only audio is needed:
 
-1. **Digital Footprint Growth**: Every view, pause, and skip trains YouTube's algorithm
-2. **Algorithmic Manipulation**: Recommendations driven by engagement metrics, not genuine interest
-3. **Content Volatility**: Videos disappear, channels get deleted, content becomes unavailable
-4. **Privacy Concerns**: Persistent tracking of listening habits
-5. **Forced Interface**: Must use YouTube's interface even when only audio is needed
+### Solution:
 
-### The Solution
-
-**Download audio content, organize it intelligently offline, and regain control over your media consumption.**
+**Download audio content, organize it intelligently offline, and regain control over your media consumption, reduce recommendations,keep it clean:**
 
 This project provides:
-- **Zero algorithmic influence**: No recommendations, no tracking, no manipulation
-- **Permanent archive**: Content stays available regardless of YouTube's decisions
-- **Privacy**: Listen offline without revealing behavior patterns
-- **Efficient storage**: Audio-only files are 10x smaller than video
-- **Smart organization**: Automated classification by artist/speaker
-- **Flexible access**: Use any audio player, sync to devices, no internet required
+- **Zero algorithmic influence**: No recommendations, no tracking, no manipulation:
+- **Permanent archive**: Content stays available regardless of YouTube's decisions:
+- **Privacy**: Listen offline without revealing behavior patterns:
+- **Efficient storage**: Audio-only files are 10x smaller than video:
+- **Smart organization**: Automated classification by artist/speaker:
+- **Flexible access**: Use any audio player, sync to devices, no internet required:
 
 ### Personal Use Case
 
-> "I don't watch YouTube—I listen to it. Lectures, music, interviews, educational content. But YouTube doesn't distinguish between viewers and listeners. The recommendation algorithm kept pulling me into irrelevant content, and valuable videos would disappear. I needed a way to archive what matters to me, organize it intelligently, and listen without feeding the algorithm."
+> "I don't watch YouTube—I listen to it. <br>
+Lectures, music, interviews, educational content. <br>
+YouTube doesn't distinguish between viewers and listeners. <br>
+The recommendation algorithm kept pulling me into irrelevant content, and valuable videos would disappear:<br> 
+I needed a way to archive what matters to me, organize it intelligently, and listen without feeding the algorithm with my prefs as data choices:"
 
-This tool solves that problem.
+This tool solves that problem:
 
 ---
 
-## What It Does
+## What It Does:
 
-### Two-Stage Pipeline
+### Two-Stage Pipeline:
 
 ```
 Stage 1: Download          Stage 2: Classify & Organize
@@ -84,16 +87,15 @@ Stage 1: Download          Stage 2: Classify & Organize
 
 ### Component 1: Audio Downloader (Bash)
 
-**What:** Downloads audio from YouTube with intelligent selection
+**What:** Downloads audio from YouTube with intelligent selection:
 
-**Features:**
-- Single video or full playlist support
-- Album detection (5-30 tracks or keyword "album")
-- Selective track download (specific numbers, ranges, first/last N)
-- Automatic MP3 conversion with metadata
-- Thumbnail embedding as album art
-- Sequential numbering for playlists
-- Progress tracking and logging
+- Single video or full playlist support:
+- Album detection (5-30 tracks or keyword "album"):
+- Selective track download (specific numbers, ranges, first/last N):
+- Automatic MP3 conversion with metadata:
+- Thumbnail embedding as album art:
+- Sequential numbering for playlists:
+- Progress tracking and logging:
 
 **Output:** Raw MP3 files in `youtube_audio_downloads/`
 
@@ -101,22 +103,21 @@ Stage 1: Download          Stage 2: Classify & Organize
 
 ### Component 2: MP3Classifier (Python)
 
-**What:** Classifies and organizes MP3 files using decision tree logic and multiple algorithms
+**What:** Classifies and organizes MP3 files using decision tree logic and multiple algorithms:
 
-**Features:**
-- **Decision Tree Classification**: Multi-rule priority system for file routing
-- **Hash-Based Deduplication**: MD5 fingerprinting to detect identical content
-- **Unicode Normalization**: Handles filenames in any language (Cyrillic, CJK, Hebrew, Arabic)
-- **Pattern Matching**: Multiple artist extraction strategies with fallback
-- **Configurable Routing**: Flexible directory structures and naming schemes
-- **Metadata Consolidation**: Aggregates JSON metadata from downloads
-- **Comprehensive Logging**: Detailed reports for every operation
+- **Decision Tree Classification**: Multi-rule priority system for file routing:
+- **Hash-Based Deduplication**: MD5 fingerprinting to detect identical content:
+- **Unicode Normalization**: Handles filenames in any language (Cyrillic, CJK, Hebrew, Arabic):
+- **Pattern Matching**: Multiple artist extraction strategies with fallback:
+- **Configurable Routing**: Flexible directory structures and naming schemes:
+- **Metadata Consolidation**: Aggregates JSON metadata from downloads:
+- **Comprehensive Logging**: Detailed reports for every operation:
 
-**Output:** Organized library in `youtube_processed_mp3_library/`
+**Output:** Organized library (default: `processed_mp3_library/` in source dir, configurable via `custom_base_name`)
 
 ---
 
-## Architecture & Design Philosophy
+## Architecture & Design Philosophy:
 
 ### Why Bash for Downloads?
 
@@ -128,8 +129,7 @@ yt-dlp --extract-audio --audio-format mp3 "$URL"
 
 # Python equivalent: subprocess overhead + error handling complexity
 import subprocess
-result = subprocess.run(['yt-dlp', '--extract-audio', '--audio-format', 'mp3', url],
-                       capture_output=True, check=True)
+result = subprocess.run(['yt-dlp', '--extract-audio', '--audio-format', 'mp3', url], capture_output=True, check=True)
 ```
 
 **Advantages:**
@@ -149,7 +149,7 @@ result = subprocess.run(['yt-dlp', '--extract-audio', '--audio-format', 'mp3', u
 
 ### Why Python for Classification?
 
-**Organization requires complex algorithms, data structures, and string processing.**
+**Organization requires some algorithms, data structures, and string processing:**
 
 ```python
 # Python: Natural expression of complex logic
@@ -272,7 +272,7 @@ def calculate_file_hash(self, file_path: Path) -> str:
 
 def build_hash_registry(self):
     """
-    Builds hash → file paths mapping for O(1) duplicate detection.
+    Builds hash --> file paths mapping for O(1) duplicate detection.
     
     Registry structure:
     {
@@ -417,11 +417,11 @@ def validate_filename(self, filename: str) -> bool:
 
 | Original Filename | Normalized | Result |
 |-------------------|------------|--------|
-| `НА БАЗЕ： вопрос？.mp3` | `НА БАЗЕ: вопрос?.mp3` | ✅ Valid |
-| `＊free＊ nu metal.mp3` | `*free* nu metal.mp3` | ✅ Valid |
-| `Artist – Title.mp3` | `Artist - Title.mp3` | ✅ Valid |
-| `Title ｜ Artist.mp3` | `Title \| Artist.mp3` | ✅ Valid |
-| `_______________1_file.mp3` | `_1_file.mp3` | ✅ Valid (collapsed) |
+| `НА БАЗЕ： вопрос？.mp3` | `НА БАЗЕ: вопрос?.mp3` | Valid |
+| `＊free＊ nu metal.mp3` | `*free* nu metal.mp3` |  Valid |
+| `Artist – Title.mp3` | `Artist - Title.mp3` | Valid |
+| `Title ｜ Artist.mp3` | `Title \| Artist.mp3` |  Valid |
+| `_______________1_file.mp3` | `_1_file.mp3` |  Valid (collapsed) |
 
 **Impact:**
 - **Before fix:** 108 files rejected to metadata
@@ -659,19 +659,19 @@ youtube_mp3_library/
 
 ---
 
-## Installation
+## Installation:
 
 ### Prerequisites
 
 **System Requirements:**
-- Python 3.7+ (uses only standard library)
+- Python 3.10+ (uses pathlib, typing, asyncio patterns)
 - Bash 4.0+ (macOS/Linux native, Windows WSL/Git Bash)
 - 100MB+ free disk space per hour of audio
 
 **External Tools:**
 ```bash
 # Check Python version
-python3 --version  # Must be 3.7+
+python3 --version  # Must be 3.10+
 
 # Install yt-dlp (YouTube downloader)
 brew install yt-dlp      # macOS
@@ -695,37 +695,28 @@ sudo apt install ffmpeg  # Linux
 
 ### Project Setup
 
+Run from **project root** (where `pysrc/` and `shell_scripts/` live):
+
 ```bash
-# 1. Navigate to your music directory
-cd /path/to/music
+# 1. Ensure scripts are executable
+chmod +x shell_scripts/get_youtube_audio.sh
 
-# 2. Create project structure
-mkdir -p youtube_audio_downloads
-mkdir -p shellsrc pysrc
-
-# 3. Place scripts in appropriate directories
-# shellsrc/get_youtube_audio.sh
-# pysrc/mp3_classifier.py
-
-# 4. Make shell script executable
-chmod +x shellsrc/get_youtube_audio.sh
-
-# 5. Verify Python script compiles
-python3 -m py_compile pysrc/mp3_classifier.py
+# 2. Verify classifier runs
+python3 pysrc/classifier/mp3_classifier.py --help
 ```
 
 ---
 
-## Quick Start
+## Quick Start and HOw To:
 
 ### Step 1: Download Audio
 
 ```bash
 # Single video
-./shellsrc/get_youtube_audio.sh https://youtube.com/watch?v=VIDEO_ID
+./shell_scripts/get_youtube_audio.sh https://youtube.com/watch?v=VIDEO_ID
 
 # Full playlist
-./shellsrc/get_youtube_audio.sh https://youtube.com/playlist?list=PLAYLIST_ID
+./shell_scripts/get_youtube_audio.sh https://youtube.com/playlist?list=PLAYLIST_ID
 
 # Album detection: If playlist has 5-30 tracks or "album" in title,
 # you'll be prompted to select specific tracks or download all
@@ -735,25 +726,27 @@ python3 -m py_compile pysrc/mp3_classifier.py
 
 ---
 
-### Step 2: Create Configuration
+### Step 2: Configuration (Optional)
+
+You can run without a config file (uses built-in defaults), or create one:
 
 ```bash
-cd pysrc
-python3 mp3_classifier.py --create-config
+# Create default config file (classifier_config.json)
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --create-config
 ```
 
-**Output:** `mp3_organizer_config.json` with default settings
+**Output:** `classifier_config.json` in the specified directory. You can also create configs manually with different names (e.g. `my_config.json`) and pass them via `--config`. See [Config Options](#config-options).
 
 ---
 
 ### Step 3: Customize Configuration (Optional)
 
-Edit `pysrc/youtube_mp3_config.json`:
+Edit `classifier_config.json` (or your config file):
 
 ```json
 {
     "output_directories": {
-        "custom_base_name": "youtube_processed_mp3_library",
+        "custom_base_name": "processed_mp3_library",
         "organized_by_first_char": false
     }
 }
@@ -764,7 +757,7 @@ Edit `pysrc/youtube_mp3_config.json`:
 ### Step 4: Preview Classification
 
 ```bash
-python3 mp3_classifier.py --config youtube_mp3_config.json --preview
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --config classifier_config.json --preview
 ```
 
 **Output:**
@@ -783,10 +776,10 @@ JOB (STATS): Organization Statistics
 ### Step 5: Organize Files
 
 ```bash
-python3 mp3_classifier.py --config youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --config classifier_config.json
 ```
 
-**Output:** Organized structure in `youtube_processed_mp3_library/`
+**Output:** Organized structure (e.g. `processed_mp3_library/` in source dir)
 
 ---
 
@@ -797,7 +790,7 @@ python3 mp3_classifier.py --config youtube_mp3_config.json
 #### Command Line Usage
 
 ```bash
-./get_youtube_audio.sh <YOUTUBE_URL>
+./shell_scripts/get_youtube_audio.sh <YOUTUBE_URL>
 ```
 
 #### Interactive Features
@@ -856,34 +849,36 @@ youtube_audio_downloads/
 
 ---
 
-### Classification Script: mp3_filter.py
+### Classification Script: mp3_classifier.py
 
 #### Command Line Arguments
 
+Run from **project root**:
+
 ```bash
 # Show help
-python3 mp3_classifier.py --help
+python3 pysrc/classifier/mp3_classifier.py --help
 
 # Preview (dry run - no changes)
-python3 mp3_classifier.py --preview
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --preview
 
 # Use custom config
-python3 mp3_classifier.py --config youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --config classifier_config.json
 
 # Create default config
-python3 mp3_classifier.py --create-config
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --create-config
 
 # Organize specific directory
-python3 mp3_classifier.py /path/to/downloads
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/downloads
 
 # Export metadata for backup
-python3 mp3_classifier.py --export library_backup.json
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --export library_backup.json
 
 # Import metadata from backup
-python3 mp3_classifier.py --import library_backup.json
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --import library_backup.json
 
 # Custom log file
-python3 mp3_classifier.py --log classification_20260125.json
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --log classification_20260125.json
 ```
 
 #### Classification Flow
@@ -940,7 +935,7 @@ python3 mp3_classifier.py --log classification_20260125.json
 #### Output Structure
 
 ```
-youtube_processed_mp3_library/
+processed_mp3_library/   # or custom_base_name from config
 ├── Linkin_Park/
 │   ├── Somewhere_I_Belong.mp3
 │   ├── Breaking_the_Habit.mp3
@@ -967,7 +962,38 @@ youtube_processed_mp3_library/
 
 ## Configuration
 
+### Config Options
+
+The classifier supports three ways to configure behavior:
+
+1. **Built-in defaults** — Run without `--config` to use the default configuration embedded in the code.
+
+```bash
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s
+```
+
+2. **Create config file** — Use `--create-config` to write `classifier_config.json` in the source directory.
+
+```bash
+python3 pysrc/classifier/mp3_classifier.py --create-config
+```
+
+3. **Custom config files** — Use `--config` with any filename. Create or copy configs manually (e.g. `strict_config.json`, `playlist_config.json`).
+
+```bash
+python3 pysrc/classifier/mp3_classifier.py --dir /path/to/mp3s --config my_config.json
+```
+
 ### Complete Configuration Reference
+
+Create the default config file and view it:
+
+```bash
+python3 pysrc/classifier/mp3_classifier.py --create-config
+cat classifier_config.json
+```
+
+**Default structure:**
 
 ```json
 {
@@ -993,7 +1019,7 @@ youtube_processed_mp3_library/
         "metadata_dir": "__coroutine_metadata",
         "log_dir": "__process_logged_data",
         "organized_by_first_char": false,
-        "custom_base_name": "youtube_processed_mp3_library",
+        "custom_base_name": "processed_mp3_library",
         "use_timestamp_suffix": false
     },
     "duplicate_handling": {
@@ -1066,7 +1092,7 @@ youtube_processed_mp3_library/
 ```
 
 **priority_order:**
-Order matters! Patterns are tried sequentially until one matches.
+Order matters! <br>Patterns are tried sequentially until one matches.
 
 1. **artist_dash_title:** "Artist - Title.mp3"
 2. **title_parenthesis_artist:** "Title (Artist).mp3"
@@ -1144,34 +1170,34 @@ Order matters! Patterns are tried sequentially until one matches.
 
 ## Workflows
 
+**All commands run from the project root.** No need to `cd` anywhere—call the shell and Python scripts directly.
+
 ### Workflow 1: Build Initial Library
 
 **Scenario:** Starting from scratch, download 100 videos
 
 ```bash
-# 1. Download playlist
-cd /path/to/music
-./shellsrc/get_youtube_audio.sh "https://youtube.com/playlist?list=PLAYLIST_ID"
+# 1. Download playlist (from project root)
+./shell_scripts/get_youtube_audio.sh "https://youtube.com/playlist?list=PLAYLIST_ID"
 # Output: 100 MP3 files in youtube_audio_downloads/
 
-# 2. Create config
-cd pysrc
-python3 mp3_classifier.py --create-config
-# Output: mp3_organizer_config.json
+# 2. Config: use built-in defaults, or create/edit a config file
+python3 pysrc/classifier/mp3_classifier.py --create-config   # creates classifier_config.json
+# Or create manually: my_config.json, strict_config.json, etc.
 
 # 3. Edit config (optional)
 # Set custom_base_name, organized_by_first_char, etc.
 
 # 4. Preview
-python3 mp3_classifier.py --config youtube_mp3_config.json --preview
+python3 pysrc/classifier/mp3_classifier.py --config classifier_config.json --preview
 # Check stats: organized by artist, unknown artist, metadata
 
 # 5. Organize
-python3 mp3_classifier.py --config youtube_mp3_config.json
-# Output: youtube_processed_mp3_library/ with organized structure
+python3 pysrc/classifier/mp3_classifier.py --config classifier_config.json
+# Output: processed_mp3_library/ with organized structure
 
 # 6. Verify
-tree youtube_processed_mp3_library -L 2
+tree processed_mp3_library -L 2
 ```
 
 **Result:**
@@ -1187,12 +1213,11 @@ tree youtube_processed_mp3_library -L 2
 
 ```bash
 # 1. Download new content
-./shellsrc/get_youtube_audio.sh "https://youtube.com/watch?v=NEW_VIDEO"
+./shell_scripts/get_youtube_audio.sh "https://youtube.com/watch?v=NEW_VIDEO"
 # Output: 5 new MP3 files
 
 # 2. Rerun classifier (uses existing hash registry)
-cd pysrc
-python3 mp3_classifier.py --config youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --config classifier_config.json
 # Output:
 #   JOB (HASH): Found 100 organized files (85 unique)
 #   JOB (ORGANIZE): Applying Decision Tree Logic to 5 files
@@ -1215,20 +1240,20 @@ python3 mp3_classifier.py --config youtube_mp3_config.json
 **Scenario:** Change from flat to grouped structure
 
 ```bash
-# Current: youtube_processed_mp3_library/Artist/
-# Want: youtube_processed_mp3_library/A/Artist/
+# Current: processed_mp3_library/Artist/
+# Want: processed_mp3_library/A/Artist/
 
 # 1. Edit config
 # Change: "organized_by_first_char": false → true
 
 # 2. Move existing library to backup
-mv youtube_processed_mp3_library youtube_processed_mp3_library_backup
+mv processed_mp3_library processed_mp3_library_backup
 
 # 3. Rerun classifier with new config
-python3 mp3_classifier.py --config youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --config classifier_config.json
 
 # 4. Verify new structure
-tree youtube_processed_mp3_library -L 2
+tree processed_mp3_library -L 2
 # A/
 #   ACDC/
 #   Adele/
@@ -1237,7 +1262,7 @@ tree youtube_processed_mp3_library -L 2
 # ...
 
 # 5. If satisfied, delete backup
-# rm -rf youtube_processed_mp3_library_backup
+# rm -rf processed_mp3_library_backup
 ```
 
 ---
@@ -1248,23 +1273,23 @@ tree youtube_processed_mp3_library -L 2
 
 ```bash
 # 1. Export current metadata
-python3 mp3_classifier.py --export library_backup_20260125.json
+python3 pysrc/classifier/mp3_classifier.py --export library_backup_20260125.json
 # Output: JSON file with all file info and classifications
 
 # 2. Experiment with changes
 # Try different configs, test new features, etc.
 
 # 3. If something breaks, restore from backup
-python3 mp3_classifier.py --import library_backup_20260125.json
+python3 pysrc/classifier/mp3_classifier.py --import library_backup_20260125.json
 
 # 4. Or just delete and re-organize from source
-rm -rf youtube_processed_mp3_library
-python3 mp3_classifier.py --config youtube_mp3_config.json
+rm -rf processed_mp3_library
+python3 pysrc/classifier/mp3_classifier.py --config classifier_config.json
 ```
 
 ---
 
-## Troubleshooting
+## Isseus or Troubleshooting Help:
 
 ### Download Issues
 
@@ -1318,11 +1343,10 @@ ffmpeg -version
 ```bash
 # Check directory structure
 pwd
-ls youtube_audio_downloads/
+ls -asl youtube_audio_downloads/ | grep *.mp3
+tree youtube_audio_downloads/
 
-# Run from correct directory
-cd /path/to/music/pysrc
-python3 mp3_classifier.py --config youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --config youtube_mp3_config.json
 ```
 
 ---
@@ -1334,7 +1358,7 @@ python3 mp3_classifier.py --config youtube_mp3_config.json
 chmod +x mp3_classifier.py
 
 # Or run with python3 explicitly
-python3 mp3_classifier.py --config youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --config youtube_mp3_config.json
 ```
 
 ---
@@ -1343,13 +1367,13 @@ python3 mp3_classifier.py --config youtube_mp3_config.json
 
 ```bash
 # Check config path
-ls youtube_mp3_config.json
+ls -asl classifier_config.json
 
 # Use absolute path
-python3 mp3_classifier.py --config /full/path/to/youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --config /full/path/to/classifier_config.json
 
 # Or create default config
-python3 mp3_classifier.py --create-config
+python3 pysrc/classifier/mp3_classifier.py --create-config
 ```
 
 ---
@@ -1461,7 +1485,7 @@ for URL in $(cat playlist_urls.txt); do
 done
 
 # Organize all at once
-python3 mp3_classifier.py --config youtube_mp3_config.json
+python3 pysrc/classifier/mp3_classifier.py --config youtube_mp3_config.json
 ```
 
 ---
@@ -1486,7 +1510,7 @@ rclone sync youtube_processed_mp3_library remote:music/youtube
 
 ---
 
-## FAQ
+## Knwon critics and or general thoughts == FAQ:
 
 **Q: Why not use a Python library like pytube or youtube-dl?**
 
@@ -1505,7 +1529,7 @@ A: **Performance.** MD5 is 2-3x faster than SHA-256, and cryptographic security 
 A: **Yes!** Point the classifier to any directory with MP3 files. It doesn't care about the source, only the filename pattern.
 
 ```bash
-python3 mp3_classifier.py /path/to/any/mp3/collection
+python3 pysrc/classifier/mp3_classifier.py /path/to/any/mp3/collection
 ```
 
 ---
@@ -1591,7 +1615,7 @@ project/
 │   └── get_youtube_audio.sh      # YouTube download orchestration
 ├── pysrc/
 │   ├── mp3_filter.py              # MP3Classifier implementation
-│   └── youtube_mp3_config.json    # Configuration file
+│   └── classifier_config.json     # Configuration file
 ├── youtube_audio_downloads/       # Downloaded MP3s (created by shell script)
 │   ├── 01_Artist_-_Title.mp3
 │   ├── 02_Artist_-_Title.mp3
@@ -1625,7 +1649,8 @@ project/
 
 ### Motivation
 
-This project was born from frustration with YouTube's algorithmic recommendations and the ephemeral nature of online content. It's a tool for **regaining control** over media consumption and building a **permanent, private archive** of valuable audio content.
+This project was born from frustration with YouTube's algorithmic recommendations and the ephemeral nature of online content.<br> It's a tool for **regaining control** over media consumption and building a **permanent, private archive** of valuable audio content.<br>
+Also helps if you fly allot :0) 
 
 ---
 
@@ -1662,10 +1687,12 @@ This project was born from frustration with YouTube's algorithmic recommendation
 
 **YouTube is a tool, not a curator.**
 
-This project puts you back in control. No more algorithmic rabbit holes, no more lost content, no more surveillance capitalism.
+This project helps you back in control. No more algorithmic rabbit holes, no more lost content:
 
-**Download what matters. Organize it your way. Listen on your terms.**
+**Download what matters.<br> 
+Organize it your way.<br> 
+Listen on your terms.**
 
 ---
 
-**Happy archiving!**
+**Happy archiving!** ;0)

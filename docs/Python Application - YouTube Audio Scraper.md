@@ -1,6 +1,6 @@
 # Python Application - YouTube Audio Scraper
 
-This directory contains the core Python application for downloading YouTube audio. It is designed for high-performance, parallel processing using a multi-stage asynchronous pipeline.
+The `pysrc/optimized/` directory contains the core Python application for downloading YouTube audio, designed for parallel processing using a multi-stage asynchronous pipeline.
 
 ## Features
 
@@ -12,7 +12,7 @@ This directory contains the core Python application for downloading YouTube audi
 - **Metadata & Thumbnails**: Automatically embeds video metadata and thumbnails into the final MP3 files.
 - **Comprehensive Logging**: Detailed logs with worker IDs for easy debugging.
 
-## Project Structure
+## Project Structure:
 
 ```
 pysrc/
@@ -36,7 +36,7 @@ pysrc/
 
 ---
 
-## How It Works: The 4-Stage Pipeline
+## How It Works: 4-Stage Pipeline:
 
 The application uses a pipeline architecture to process multiple videos concurrently. Each stage is a set of asynchronous workers that pull tasks from an input queue and push results to an output queue.
 
@@ -68,13 +68,15 @@ This pipeline provides a **5-10x speedup** over a sequential download process.
 
 ## Usage
 
-The main entry point is `get_mp3_main.py`.
+The main entry point is `get_mp3_main.py`. Run from **project root**.
 
 ### Basic Usage
 
 ```bash
 python3 pysrc/optimized/get_mp3_main.py "<youtube_url>"
 ```
+
+**Output:** MP3 files in `youtube_audio_downloads/Downloads/` (relative to current directory). Failed downloads go to `failed_downloads/`.
 
 ### Command-Line Arguments
 
@@ -131,7 +133,11 @@ python3 pysrc/optimized/get_mp3_main.py --download-workers 3 --convert-workers 8
 
 ## Dependencies
 
-All Python dependencies are listed in `build/requirements.txt`.
+All Python dependencies are listed in `build/requirements.txt`. Install from project root:
+
+```bash
+pip install -r build/requirements.txt
+```
 
 - **`yt-dlp`**: For downloading from YouTube.
 - **`rich`**: For the progress bar and console output.

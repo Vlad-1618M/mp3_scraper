@@ -6,6 +6,8 @@ Download YouTube audio as MP3, organize your library, and manage filenames. Supp
 
 ## Quick Start
 
+Run from **project root** (no `cd` required):
+
 ```bash
 # Install dependencies
 pip3 install -r build/requirements.txt
@@ -15,6 +17,11 @@ python3 pysrc/optimized/get_mp3_main.py "https://youtube.com/watch?v=VIDEO_ID"
 
 # Or use the interactive shell script
 ./shell_scripts/get_youtube_audio.sh "https://youtube.com/watch?v=VIDEO_ID"
+
+# Docker (from repo root)
+docker-compose -f build/docker-compose.yml build
+docker-compose -f build/docker-compose.yml up -d
+docker exec -it youtube_mp3_workspace bash
 ```
 
 ---
@@ -172,13 +179,20 @@ Run everything in an isolated container with all dependencies included.
 
 ### Build & Run
 
+From **project root** (recommended):
+
 ```bash
-# From project root
+docker-compose -f build/docker-compose.yml build
+docker-compose -f build/docker-compose.yml up -d
+docker exec -it youtube_mp3_workspace bash
+```
+
+Optional – from `build/` directory:
+
+```bash
 cd build
 docker-compose build
 docker-compose up -d
-
-# Enter container
 docker exec -it youtube_mp3_workspace bash
 ```
 
@@ -217,23 +231,43 @@ For age-restricted or private content, mount your cookies:
    - ~/.config/yt-dlp:/root/.config/yt-dlp
    ```
 
-3. Restart: `docker-compose down && docker-compose up -d`
+3. Restart: `docker-compose -f build/docker-compose.yml down && docker-compose -f build/docker-compose.yml up -d`
 
 ### Useful Docker Commands
 
+From project root (use `-f build/docker-compose.yml`):
+
 ```bash
+# Build
+docker-compose -f build/docker-compose.yml build
+
 # Build (no cache)
-docker-compose build --no-cache
+docker-compose -f build/docker-compose.yml build --no-cache
+
+# Start
+docker-compose -f build/docker-compose.yml up -d
 
 # Stop
-docker-compose down
+docker-compose -f build/docker-compose.yml down
 
 # Logs
 docker logs youtube_mp3_workspace
 
-# Full cleanup
-docker-compose down -v
+# Enter container
+docker exec -it youtube_mp3_workspace bash
+
+# Full cleanup (container, image, volumes)
+docker-compose -f build/docker-compose.yml down -v
 docker rmi youtube-mp3-scraper:latest
+```
+
+Or from `build/` directory (omit the `-f` flag):
+
+```bash
+cd build
+docker-compose build
+docker-compose up -d
+docker-compose down
 ```
 
 See [docs/Docker Setup - YouTube Audio Scraper.md](docs/Docker%20Setup%20-%20YouTube%20Audio%20Scraper.md) for details.
@@ -288,15 +322,40 @@ temp_downloads/        # Pipeline temp files
 
 ---
 
+## Testing
+
+Run from **project root**:
+
+```bash
+# ___ Interactive (pytest / shell / both, coverage or simple):
+./main_tests/run_tests.sh
+
+# ___ Non-interactive:
+./main_tests/run_tests.sh 1 s    # Pytest simple
+./main_tests/run_tests.sh 1 c    # Pytest with coverage
+./main_tests/run_tests.sh 1 n    # Pytest, skip network (offline)
+./main_tests/run_tests.sh 2      # Shell only
+./main_tests/run_tests.sh 3 c    # Both, pytest with coverage
+
+# ___ Containerized (build/test.Dockerfile):
+docker build -t mp3-scraper-test:latest -f build/test.Dockerfile .
+docker run --rm mp3-scraper-test:latest
+```
+
+**Metadata:** `main_tests/output_test_results/` (gitignored). See [main_tests/readme_tests.md](main_tests/readme_tests.md).
+
+---
+
 ## Documentation
 
 | Document | Contents |
 |----------|----------|
 | [Docker Setup](docs/Docker%20Setup%20-%20YouTube%20Audio%20Scraper.md) | Docker build, volumes, cookies |
 | [Python Application](docs/Python%20Application%20-%20YouTube%20Audio%20Scraper.md) | 4-stage pipeline, usage |
-| [Shell Scripts](docs/Shell%20Scripts%20-%20YouTube%20Audio%20Scraper.md) | All shell scripts |
+| [Shell Scripts](docs/Shell%20-%20YouTube%20Audio%20Scraper.md) | All shell scripts |
 | [MP3 Classifier](docs/mp3_classifier.md) | Organizer usage and config |
 | [MP3 Filename Cleanup](docs/mp3_filename_cleanup.md) | Python cleanup tool |
+| [Tests](main_tests/readme_tests.md) | Pytest + shell, run_tests.sh, network/mp3-dir tests, output_test_results/ |
 
 ---
 
