@@ -1,0 +1,79 @@
+services:
+  youtube-mp3:
+    build:
+      context: ..
+      dockerfile: build/Dockerfile
+    image: youtube-mp3-scraper:latest
+    container_name: youtube_mp3_workspace
+    
+    # ___ Mount project directories for live development:
+    volumes:
+      - ../pysrc:/workspace/pysrc
+      - ../shell_scripts:/workspace/shell_scripts
+      - ../docs:/workspace/docs
+      - ../youtube_audio_downloads:/workspace/youtube_audio_downloads
+      - ../download_logs:/workspace/download_logs
+      - ../temp_downloads:/workspace/temp_downloads
+      - ../failed_downloads:/workspace/failed_downloads
+    
+    # ___ Environment variables:
+    environment:
+      - TZ=UTC
+      - PYTHONUNBUFFERED=1
+    
+    # ___ Keep container running for interactive use:
+    stdin_open: true
+    tty: true
+    
+    # ___ Working directory inside container:
+    working_dir: /workspace
+    
+    # ___ Restart policy:
+    restart: unless-stopped
+    
+    # ___ Default command:
+    command: /bin/bash
+
+
+# ________________________________________________________________________________
+# __________ Build image:
+# cd build/
+# docker-compose build
+
+# __________ Start container:
+# docker-compose up -d
+
+# __________ Enter container:
+# docker exec -it youtube_mp3_workspace bash
+
+# __________  Run downloader inside container:
+# python3 pysrc/optimized/get_mp3_main.py "https://youtube.com/watch?v=VIDEO_ID"
+# python3 pysrc/optimized/get_mp3_main.py "https://youtube.com/@ChannelName/videos"
+
+# __________  Run with options:
+# python3 pysrc/optimized/get_mp3_main.py --download-workers 3 --verbose "URL"
+
+# __________ Exit and stop:
+# exit
+# docker-compose down
+
+# ________________________________________________________________________________
+
+# __________ Clean rebuild:
+# docker-compose down
+# docker rmi youtube-mp3-scraper:latest
+# docker-compose build --no-cache
+# docker-compose up -d
+# docker exec -it youtube_mp3_workspace bash
+
+# ________________________________________________________________________________
+
+# __________ View logs:
+# docker logs youtube_mp3_workspace
+
+# __________ Check running containers:
+# docker ps
+
+# __________ Remove everything (including volumes):
+# docker-compose down -v
+# ________________________________________________________________________________

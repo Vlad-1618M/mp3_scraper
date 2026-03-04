@@ -1,0 +1,99 @@
+# MP3 Filename Cleanup Configuration
+
+# Patterns to remove from filenames (case insensitive)
+removal_patterns:
+  # Video/Audio qualifiers
+  - "Official Music Video"
+  - "Official Video"
+  - "Official Lyric Video"
+  - "Official Lyrics Video"
+  - "Lyric Video"
+  - "Music Video"
+  - "Official Audio"
+  - "Official"
+  - "Audio"
+  - "Video"
+  - "HD"
+  - "4K"
+  - "HQ"
+  
+  # Performance/Version types
+  - "Live Performance"
+  - "Live"
+  - "Instrumental"
+  - "Instrumental Demo"
+  - "Demo"
+  - "Remix"
+  - "Remixed by"
+  - "Mix"
+  - "Version"
+  - "Remaster"
+  - "Remastered"
+  - "Acoustic"
+  - "Unplugged"
+  - "Radio Edit"
+  - "Extended"
+  - "Edit"
+  - "Clean"
+  - "Explicit"
+  
+  # Media/Format
+  - "Vinyl"
+  - "LP"
+  - "EP"
+  - "Single"
+  
+  # Common video/stream markers
+  - "Trailer"
+  - "Teaser"
+  - "BTS"
+  - "Behind The Scenes"
+  - "Premiere Stream"
+  - "LIVE"
+  - "Stream"
+  - "Visualizer"
+  - "Montage"
+  
+  # Samples/Technical
+  - "Samples Removed"
+  - "Sample"
+  
+  # Common prepositions/words to remove
+  - "ft."
+  - "feat."
+  - "featuring"
+  - "with"
+  - "presents"
+  - "x"  # collaboration marker
+  
+  # Game/Brand specific (adjust as needed)
+  - "Call of Duty"
+  - "Aviation Movie"
+  - "Republic of Gamers"
+  - "World of Walker"
+  - "For Those Who Dare"
+
+# Characters to treat as word separators (convert to underscore)
+word_separators:
+  - "&"
+  - "+"
+  - "-"
+  - ","
+  - ";"
+  - ":"
+  - "|"
+  - "/"
+  - "."
+
+# Apply CamelCase to words (true/false)
+use_camel_case: true
+
+# Example transformations:
+# Input:  "01_Alan Walker & Georgia Ku - Don't You Hold Me Down (Official Music Video).mp3"
+# Output: "AlanWalker_GeorgiaKu_DontYou_Hold_Me_Down.mp3"
+#
+# Input:  "18_🔴 Call of Duty LIVE with Alan Walker, Syndicate, EggertUnnar, Sven Fields.mp3"
+# Output: "AlanWalker_Syndicate_EggertUnnar_SvenFields.mp3"
+#
+# Input:  "Nine_Inch_Nails_-_All_The_Love_In_The_World__Vinyl_01_Nine Inch Nails - All The Love In The World [Vinyl].mp3"
+# Output: "Nine_Inch_Nails_All_The_Love_In_The_World.mp3"
