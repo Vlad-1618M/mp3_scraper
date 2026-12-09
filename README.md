@@ -419,3 +419,7 @@ docker run --rm mp3-scraper-test:latest
 ## License
 
 MIT
+
+---
+## Repo Demo:  https://youtu.be/BhCD_DAeBnU
+## ![YouTube Audio scraper - Demo](/docs/demo_artifacts/mp3demo_thumponail.jpeg)
