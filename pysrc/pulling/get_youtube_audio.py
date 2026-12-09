@@ -5,9 +5,7 @@ Uses async/await, multiprocessing, and optimized algorithms for speed
 """
 
 import re
-import os
 import sys
-import json
 import asyncio
 import hashlib
 import logging
@@ -49,6 +47,17 @@ try:
     MUTAGEN_AVAILABLE = True
 except ImportError:
     MUTAGEN_AVAILABLE = False
+
+
+def safe_title(entry: Optional[Dict], fallback: str = "Unknown", max_len: Optional[int] = None) -> str:
+    """Return a displayable title; handles missing/None titles from unavailable videos."""
+    if not entry:
+        title = fallback
+    else:
+        title = entry.get("title") or fallback
+    if max_len is not None:
+        return title[:max_len]
+    return title
 
 
 # ___ Configuration
@@ -472,7 +481,7 @@ class PlaylistSelector:
         
         for idx, pl in enumerate(playlists, 1):
             count = str(pl['count']) if pl['count'] else "?"
-            table.add_row(str(idx), pl['title'][:60], count)
+            table.add_row(str(idx), safe_title(pl, max_len=60), count)
         
         console = Console()
         console.print(table)
@@ -483,7 +492,7 @@ class PlaylistSelector:
         print("=" * 80)
         for idx, pl in enumerate(playlists, 1):
             count = str(pl['count']) if pl['count'] else "?"
-            print(f"  [{idx:2d}] {pl['title'][:60]:<60} ({count} tracks)")
+            print(f"  [{idx:2d}] {safe_title(pl, max_len=60):<60} ({count} tracks)")
         print("=" * 80)
     
     def _parse_selection(self, selection: str, max_count: int) -> Set[int]:
@@ -605,6 +614,20 @@ class DownloadManager:
                 
             except Exception as e:
                 error_msg = str(e).lower()
+
+                # ___ Permanent failures: do not burn retries
+                permanent_markers = (
+                    'video unavailable',
+                    'is not available',
+                    'no longer available',
+                    'private video',
+                    'has been removed',
+                    'account associated with this video has been terminated',
+                )
+                if any(marker in error_msg for marker in permanent_markers):
+                    self.logger.warning(f"Skipping unavailable video: {e}")
+                    self.failed_downloads.append(url)
+                    return False
                 
                 # ___ Check for specific 403 errors
                 if '403' in error_msg or 'forbidden' in error_msg:
@@ -746,12 +769,17 @@ class DownloadManager:
             async def download_with_semaphore(idx: int, entry: Dict):
                 nonlocal downloaded
                 async with semaphore:
-                    output_path = str(output_dir / f"{idx:02d}_%(title)s.%(ext)s")
-                    url = f"https://www.youtube.com/watch?v={entry['id']}"
-                    
-                    # Update task description with current track
-                    title = entry.get('title', 'Unknown')[:40]
+                    video_id = entry.get('id') if entry else None
+                    title = safe_title(entry, max_len=40)
                     progress.update(task, description=f"[cyan][{idx}/{len(entries)}] {title}")
+
+                    if not video_id:
+                        self.logger.warning(f"Skipping entry with no video id: {title}")
+                        progress.advance(task)
+                        return 0
+
+                    output_path = str(output_dir / f"{idx:02d}_%(title)s.%(ext)s")
+                    url = f"https://www.youtube.com/watch?v={video_id}"
                     
                     success = await self.download_url(url, output_path)
                     progress.advance(task)
@@ -782,10 +810,17 @@ class DownloadManager:
         async def download_with_semaphore(idx: int, entry: Dict):
             nonlocal downloaded
             async with semaphore:
+                video_id = entry.get('id') if entry else None
+                title = safe_title(entry, max_len=50)
+                print(f"  [{idx}/{total}] {title}")
+
+                if not video_id:
+                    self.logger.warning(f"Skipping entry with no video id: {title}")
+                    return False
+
                 output_path = str(output_dir / f"{idx:02d}_%(title)s.%(ext)s")
-                url = f"https://www.youtube.com/watch?v={entry['id']}"
+                url = f"https://www.youtube.com/watch?v={video_id}"
                 
-                print(f"  [{idx}/{total}] {entry.get('title', 'Unknown')[:50]}")
                 success = await self.download_url(url, output_path)
                 
                 if success:
@@ -1141,12 +1176,16 @@ class YouTubeAudioDownloader:
                 async def download_video(idx: int, video: Dict):
                     nonlocal downloaded
                     async with semaphore:
-                        url = f"https://www.youtube.com/watch?v={video['id']}"
-                        output_path = str(output_dir / f"{idx:02d}_%(title)s.%(ext)s")
-                        
-                        # ___ Show progress in console
-                        title = video.get('title', 'Unknown')[:60]
+                        video_id = video.get('id') if video else None
+                        title = safe_title(video, max_len=60)
                         self.output.info(f"[{idx}/{count}] {title}")
+
+                        if not video_id:
+                            self.output.error(f"[{idx}/{count}] Failed: missing video id")
+                            return False
+
+                        url = f"https://www.youtube.com/watch?v={video_id}"
+                        output_path = str(output_dir / f"{idx:02d}_%(title)s.%(ext)s")
                         
                         success = await manager.download_url(url, output_path)
                         if success:
